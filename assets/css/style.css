@@ -1,0 +1,939 @@
+:root {
+    /* Palette Premium - POUR LA NUIT */
+    /* 1. Arrière-plan principal */
+    --color-bg-body: #0A0A0A;
+    /* Noir profond / ébène */
+    --color-bg-card: #141414;
+    /* Slightly lighter for cards/sections */
+
+    /* 2. Couleur principale (accent) */
+    --color-accent: #7C5CFF;
+    /* Violet prune / mystérieux */
+
+    /* 3. Couleur secondaire (texte principal) */
+    --color-text-main: #F5F2F0;
+    /* Beige clair / sable doux */
+
+    /* 4. Couleur tertiaire (micro accents) */
+    --color-highlight: #F2C6D4;
+    /* Rose pâle / blush discret */
+
+    /* 5. Couleur neutre (texte secondaire) */
+    --color-text-muted: #AFAFAF;
+    /* Gris doux / fumée */
+
+    /* 6. CTA Secondaire / Hover */
+    --color-accent-hover: #E0A878;
+    /* Or rose / cuivre léger */
+
+    /* Borders */
+    --color-border: #262626;
+    /* Subtle dark border */
+
+    /* Re-mapping for backwards compatibility if needed */
+    --color-accent-violet: var(--color-accent);
+
+    /* Typography */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+
+    /* Shadows - Adjusted for Dark Mode */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-body);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    /* Light/Thin for premium feel */
+    letter-spacing: -0.02em;
+    color: var(--color-text-main);
+}
+
+h2 {
+    font-size: 2.5rem;
+    /* Standardized size matching 'Pourquoi choisir' */
+    margin-bottom: 2rem;
+}
+
+.testimonials-section h2,
+.blog-section h2,
+.cta-section h2 {
+    font-size: 2.5rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Utilities */
+.text-center {
+    text-align: center;
+}
+
+.uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Optional accent */
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border: 1px solid var(--color-text-main);
+    background: transparent;
+    color: var(--color-text-main);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: #000;
+    /* Contrast for light gold hover/bg */
+}
+
+.btn-outline {
+    border-color: var(--color-border);
+    color: var(--color-text-main);
+}
+
+.btn-outline:hover {
+    border-color: var(--color-text-main);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Header */
+header {
+    padding: var(--spacing-md) 0;
+    background: var(--color-bg-body);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+
+header.scrolled {
+    border-color: var(--color-border);
+    background: rgba(10, 10, 10, 0.95);
+    /* Dark background */
+    backdrop-filter: blur(10px);
+}
+
+/* ... styles ... */
+
+.category-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--color-bg-card);
+    /* Dark card bg */
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+}
+
+/* ... styles ... */
+
+.product-image {
+    background: var(--color-bg-card);
+    aspect-ratio: 1;
+    margin-bottom: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Age Verification Modal */
+.modal-overlay {
+    /* ... */
+    background: rgba(0, 0, 0, 0.9);
+    /* Darker overlay */
+    /* ... */
+}
+
+.modal-content {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    /* ... */
+}
+
+/* ... */
+
+/* Reassurance Strip & Trust Section */
+.reassurance-strip,
+.trust-section {
+    background: var(--color-bg-card);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-main);
+}
+
+/* Wellness Section specific bg override removal if needed, forcing dark */
+#bien-etre {
+    background-color: var(--color-bg-card) !important;
+}
+
+header .container {
+    max-width: 100%;
+    padding: 0 3rem;
+    /* Push logo more to the left edge while keeping some breathing room */
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    /* Reverted to Poppins as requested */
+    /* Switch to Serif for premium feel */
+    font-size: 1.5rem;
+    /* Back to presence */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    /* Elegant spacing */
+    margin-left: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    /* Removed space as requested */
+    text-decoration: none !important;
+    position: relative;
+    color: #FFFFFF;
+    /* Pure white text */
+}
+
+.logo img {
+    height: 50px;
+    /* Slight increase from 40px */
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    /* Makes black background transparent */
+    transition: transform 0.5s ease;
+}
+
+.logo:hover img {
+    transform: scale(1.1);
+}
+
+.logo:hover {
+    opacity: 1;
+    /* Keep full opacity */
+}
+
+@keyframes pulse-flame {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgba(124, 92, 255, 0));
+    }
+
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 10px rgba(124, 92, 255, 0.5));
+        stroke: #E0A878;
+    }
+
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgba(124, 92, 255, 0));
+    }
+}
+
+.logo:hover svg {
+    animation: pulse-flame 2s infinite ease-in-out;
+    fill: rgba(124, 92, 255, 0.1);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.nav-links a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.nav-icons {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-right: 3rem;
+    /* Shift icons slightly left */
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Best Sellers Section */
+.bestsellers-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-bg-body);
+    /* Continuous flow */
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.product-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-accent);
+}
+
+.product-image-container {
+    background: #000;
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    opacity: 0.9;
+}
+
+.product-card:hover .product-image-container img {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.product-info {
+    padding: 1.5rem;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+}
+
+.product-benefit {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.product-price {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-accent);
+}
+
+/* Categories Grid */
+.categories-section {
+    padding: var(--spacing-xl) 0;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.category-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.05);
+}
+
+.category-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--spacing-md);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+    color: white;
+}
+
+.category-title {
+    font-size: 1.25rem;
+    color: white;
+    font-weight: 400;
+}
+
+/* Product Card */
+.product-card {
+    padding: var(--spacing-sm);
+    transition: transform 0.3s ease;
+}
+
+.product-image {
+    background: #F5F5F4;
+    aspect-ratio: 1;
+    margin-bottom: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.product-price {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Age Verification Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--color-bg-card);
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-top: var(--spacing-md);
+}
+
+/* Trust Badges */
+.trust-section {
+    padding: var(--spacing-lg) 0;
+    background: #F5F5F4;
+    text-align: center;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+.trust-item h4 {
+    margin-bottom: var(--spacing-xs);
+    font-size: 1rem;
+}
+
+.trust-item p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+
+/* Text Content Sections */
+.text-section {
+    padding: var(--spacing-lg) 0;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.text-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+    font-weight: 300;
+}
+
+.text-section p {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.8;
+}
+
+.text-section .highlight {
+    color: var(--color-text-main);
+    font-weight: 400;
+}
+
+/* Wellness Storytelling Section (Redesigned) */
+.wellness-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 6rem 0;
+    position: relative;
+}
+
+/* Add a decorative line/element */
+.wellness-section::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 200px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.05) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.wellness-content {
+    padding-right: 2rem;
+    padding-left: 3rem;
+    /* Added left margin/padding */
+    position: relative;
+    z-index: 2;
+}
+
+.wellness-content h2 {
+    font-size: 3rem;
+    font-weight: 300;
+    /* Light weight for elegance */
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.wellness-content p {
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+/* Highlight specifically within this section */
+.wellness-content .highlight {
+    color: var(--color-text-main);
+    font-weight: 500;
+    border-bottom: 1px solid var(--color-accent);
+    /* Subtle underline */
+}
+
+.wellness-image {
+    position: relative;
+    height: 600px;
+    /* Taller, more cinematic */
+    /* Remove border radius for a sharper, more editorial look or keep it minimal */
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    margin-right: 3rem;
+    /* Added right margin */
+}
+
+/* Image overlay gradient */
+.wellness-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 80%, rgba(0, 0, 0, 0.6) 100%);
+    pointer-events: none;
+}
+
+.wellness-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Slower, smoother zoom */
+}
+
+.wellness-image:hover img {
+    transform: scale(1.08);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 900px) {
+    .wellness-section {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: left;
+        /* Keep left alignment for readability usually */
+    }
+
+    .wellness-content {
+        padding-right: 0;
+    }
+
+    .wellness-image {
+        height: 400px;
+        order: -1;
+        /* Image first on mobile? Or keep text first. Let's try image top. */
+    }
+
+    .wellness-content h2 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Updated Hero Micro-copy */
+.hero-micro {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-sm);
+    display: block;
+}
+
+/* Colors */
+:root {
+    --color-accent-violet: #6D28D9;
+    /* Deep Violet for "Nuit" theme */
+}
+
+/* Value Prop Icons */
+.value-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-text-main);
+    /* Default to black/white minimal */
+    margin-bottom: 1rem;
+    stroke-width: 1.5;
+}
+
+.value-item:hover .value-icon {
+    color: var(--color-accent-violet);
+    transition: color 0.3s ease;
+}
+
+/* Category Grid Descriptions */
+.category-description {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* Why Choose Us List */
+/* Why Choose Us - Redesign */
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.reason-item {
+    background: linear-gradient(145deg, #121212, #0d0d0d);
+    border: 1px solid #1f1f1f;
+    padding: 2.5rem 2rem;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Left align for premium feel */
+    text-align: left;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.reason-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--color-accent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.reason-item:hover {
+    transform: translateY(-5px);
+    border-color: #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.reason-item:hover::before {
+    opacity: 1;
+}
+
+.reason-item .value-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+    stroke-width: 1.2;
+    transition: transform 0.3s ease;
+}
+
+.reason-item:hover .value-icon {
+    transform: scale(1.1);
+    color: #fff;
+}
+
+.reason-item h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    color: #fff;
+    font-family: var(--font-heading);
+}
+
+.reason-item p {
+    font-size: 0.95rem;
+    color: #888;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Final CTA Section */
+.cta-section {
+    background: var(--color-bg-card);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Reassurance Strip */
+/* Reassurance Strip - Design 2: "Luxury Minimalist" */
+.reassurance-strip {
+    background: #0f0f0f;
+    padding: 2rem 0;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+}
+
+.reassurance-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    /* Gap handled by padding/borders */
+    flex-wrap: wrap;
+    list-style: none;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.reassurance-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0 2.5rem;
+    position: relative;
+    color: #e5e5e5;
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+}
+
+/* Vertical Dividers between items */
+.reassurance-list li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 1px;
+    background-color: #333;
+}
+
+/* Icon styling (assuming emoji/text for now, but targeting the first char/span if wrapped) */
+.reassurance-list li::first-letter {
+    /* If using emojis directly they are the first letter. If SVGs are added later, this won't break anything. */
+}
+
+@media (max-width: 900px) {
+    .reassurance-list {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .reassurance-list li {
+        width: 100%;
+        justify-content: center;
+        padding: 0;
+        border-right: none;
+    }
+
+    .reassurance-list li:not(:last-child)::after {
+        display: none;
+        /* Remove vertical dividers on mobile */
+    }
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-bg-body);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.testimonial-card {
+    background: var(--color-bg-card);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    position: relative;
+    text-align: left;
+}
+
+.testimonial-stars {
+    color: var(--color-accent-hover);
+    /* Gold/Coppery color */
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: var(--color-text-main);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.testimonial-author {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}

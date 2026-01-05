@@ -1,0 +1,229 @@
+/* Product Page Specific Styles */
+
+/* 1. Product Layout */
+.product-page-section {
+    padding: 6rem 0;
+    min-height: 80vh;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* 2. Image Gallery */
+.product-gallery {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    aspect-ratio: 4/5;
+    /* Portrait aspect ratio typical for luxe products */
+}
+
+.product-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-gallery:hover img {
+    transform: scale(1.05);
+}
+
+/* 3. Product Info Details */
+.product-details {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-breadcrumb {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.product-breadcrumb a {
+    transition: color 0.3s ease;
+}
+
+.product-breadcrumb a:hover {
+    color: var(--color-accent);
+}
+
+.product-title {
+    font-size: 3rem;
+    font-weight: 300;
+    font-family: var(--font-heading);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+.product-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    font-family: var(--font-body);
+    /* Or heading depending on preference */
+}
+
+.product-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+    margin-bottom: 3rem;
+    max-width: 500px;
+}
+
+/* 4. Actions (Quantity & Cart) */
+.product-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    align-items: stretch;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0 1rem;
+    gap: 1rem;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-main);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.qty-input {
+    width: 2rem;
+    background: transparent;
+    border: none;
+    color: var(--color-text-main);
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    -moz-appearance: textfield;
+}
+
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.btn-add-to-cart {
+    flex-grow: 1;
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.btn-add-to-cart:hover {
+    background: var(--color-accent-hover);
+    color: black;
+}
+
+/* 5. Features List */
+.product-features {
+    list-style: none;
+    margin-bottom: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.product-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.product-features li svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--color-accent);
+}
+
+/* 6. Tabs (Description, Shipping, etc.) - Simplified as details elements */
+.product-extra-info {
+    border-top: 1px solid var(--color-border);
+}
+
+.info-accordion details {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1.5rem 0;
+    cursor: pointer;
+}
+
+.info-accordion summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.info-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.info-accordion summary:hover {
+    color: var(--color-accent);
+}
+
+.info-accordion p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .product-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .product-title {
+        font-size: 2.2rem;
+    }
+
+    .product-gallery {
+        aspect-ratio: 1/1;
+    }
+}

@@ -1,0 +1,124 @@
+/* --- Press Strip (Ils parlent de nous) --- */
+.press-strip {
+    padding: 2rem 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    margin: 4rem 0;
+    opacity: 0.7;
+    /* Discrete */
+}
+
+.press-logos {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.press-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+    cursor: default;
+    /* Placeholder style since we don't have images */
+    letter-spacing: 0.05em;
+}
+
+.press-logo:hover {
+    opacity: 1;
+}
+
+
+/* --- FAQ Section --- */
+.faq-section {
+    padding: 6rem 0;
+    background-color: var(--color-bg-card);
+    /* Slightly lighter dark */
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 1rem;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+    color: var(--color-accent);
+}
+
+.faq-toggle-icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+    color: var(--color-text-muted);
+}
+
+.faq-item[open] .faq-toggle-icon {
+    transform: rotate(45deg);
+    /* Turn + into x */
+}
+
+.faq-answer {
+    padding-bottom: 1.5rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+/* Logic for accordion requires JS usually, but we can do summary/details or pure CSS with inputs. 
+   For simplicity and semantics, let's use <details> and <summary> if possible, 
+   but specific styling of 'open' state transition is tricky without JS.
+   We'll assume standard <details> for now and style basic open state. 
+*/
+
+details.faq-item {
+    margin-bottom: 1rem;
+}
+
+details.faq-item summary {
+    list-style: none;
+    /* Hide default triangle */
+}
+
+details.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+details.faq-item[open] .faq-answer {
+    max-height: 500px;
+    /* Arbitrary large height */
+    padding-bottom: 1.5rem;
+    /* Restore padding */
+}
